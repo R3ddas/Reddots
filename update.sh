@@ -22,9 +22,21 @@ echo "Actualizando el sistema e instalando paquetes"
 # AUR (los de los repos, paru se los pasa a pacman). Una sola transacción: -Syu actualiza el
 # sistema por completo (repos oficiales + AUR) y --needed instala solo los de packages.txt que
 # faltan. En una sola llamada y no con xargs, para que paru siga teniendo el terminal (sudo
-# pide ahí la contraseña al instalar los de AUR)
+# pide ahí la contraseña al instalar los de AUR).
+# --cleanafter: al terminar, borra lo descargado y compilado de los de AUR que se acaban de
+# instalar (el .deb de Chrome, el de VS Code...), que si no se acumula en ~/.cache/paru
 mapfile -t packages < <(listFile packages.txt)
-paru -Syu --needed --noconfirm "${packages[@]}"
+paru -Syu --needed --noconfirm --cleanafter "${packages[@]}"
+
+echo "Limpiando instaladores antiguos"
+
+# pacman guarda todas las versiones que descarga. Se dejan las 2 últimas de cada paquete (la
+# instalada y la anterior, por si hay que volver atrás) y ninguna de los ya desinstalados.
+# Si falla, solo se avisa: no es motivo para cortar la actualización (set -e).
+# paccache viene en pacman-contrib (packages.txt)
+if ! { sudo paccache -rk2 && sudo paccache -ruk0; }; then
+    echo "Aviso: no se han podido limpiar los instaladores antiguos de pacman"
+fi
 
 echo "Servicios"
 

@@ -23,6 +23,8 @@ git pull
 ./update.sh
 ```
 
+También borra los instaladores antiguos, que si no se van acumulando: de los paquetes de los repos se quedan las 2 últimas versiones (para poder volver a la anterior si algo sale mal) y de los de AUR, ninguna de las que acaba de instalar. De lo que ya no está instalado tampoco se guarda nada en la caché de pacman.
+
 **Instalar Reddots**, en el mismo menú, baja los cambios y vuelve a pasar `install.sh` entero: pregunta por los opcionales que no tengas y vuelve a quitar los que sobran.
 
 ## Si algo falla
