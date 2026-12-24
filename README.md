@@ -80,6 +80,21 @@ La primera vez, a mano:
 
 Si ComfyUI no arranca en la AMD con un error de HIP o de `gfx1101`, añade en Stability Matrix (rueda del paquete > Variables de entorno) `HSA_OVERRIDE_GFX_VERSION=11.0.0`.
 
+## Exportar juegos de Godot a Android
+
+Con el grupo **Desarrollo** de `packages_opt.txt` (Godot y Java 17), `install.sh` baja lo que falta para generar el APK: las plantillas de exportación de Godot (1,4 GB) y el SDK de Android (500 MB, en `~/Android/Sdk`). Antes pregunta, porque instalar el SDK supone aceptar [la licencia de Google](https://developer.android.com/studio/terms). También pone las rutas de Java y del SDK en los ajustes de Godot.
+
+Las plantillas tienen que ser de la misma versión que Godot. Cuando se actualice, cierra Godot y ejecuta:
+
+```bash
+~/Reddots/apps/godot/android.sh
+```
+
+Las **claves de firma** se copian a mano desde el otro equipo o desde una copia privada (nunca en este repo), antes de abrir Godot por primera vez. Con otra clave, Android no deja actualizar un juego ya instalado: hay que desinstalarlo y se pierde la partida.
+
+- `~/.local/share/godot/keystores/debug.keystore`: la que usa Godot al exportar en debug. Si no está, Godot crea una nueva al abrir el editor.
+- `~/.android/debug.keystore`: la de los proyectos cuyo preset de exportación apunta a ella.
+
 ## Qué hay en cada carpeta
 
 - `hypr/`: configuración de Hyprland (en Lua: `hyprland.lua` y los atajos en `keybinds.lua`).
@@ -90,7 +105,7 @@ Si ComfyUI no arranca en la AMD con un error de HIP o de `gfx1101`, añade en St
   - `components/`: piezas comunes con las que se montan las demás (icono de la barra, desplegable, slider...).
   - `scripts/`: los scripts que lanza la interfaz.
   - `assets/`: el icono de Reddots y la configuración de PAM con la que la pantalla de bloqueo comprueba la contraseña (`assets/pam/lock`).
-- `apps/`: configuración de cada programa, una carpeta por programa (`alacritty/`, `fish/`, `fastfetch/`, `krita/`, `vscode/`). En `krita/comfyui-krita.sh`, lo que conecta el plugin de IA de Krita al ComfyUI de Stability Matrix. En `vscode/extensions.txt` están sus extensiones: si VS Code está instalado, `install.sh` las instala todas sin preguntar.
+- `apps/`: configuración de cada programa, una carpeta por programa (`alacritty/`, `fish/`, `fastfetch/`, `godot/`, `krita/`, `vscode/`). En `godot/android.sh`, lo que prepara Godot para exportar a Android. En `krita/comfyui-krita.sh`, lo que conecta el plugin de IA de Krita al ComfyUI de Stability Matrix. En `vscode/extensions.txt` están sus extensiones: si VS Code está instalado, `install.sh` las instala todas sin preguntar.
 - `wallpapers/`: los fondos de pantalla.
 - `lib.sh`: funciones que comparten `update.sh`, `install.sh` y los scripts de la barra.
 - `packages.txt`: los paquetes que necesita Reddots; los instala `update.sh`, así que vuelven en cada actualización.

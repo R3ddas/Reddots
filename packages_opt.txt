@@ -39,8 +39,10 @@ system-config-printer     # Para añadir y configurar impresoras ("Configuració
 krita                     # Editor de imágenes y pintura; con el plugin, edita con IA (rellenar, ampliar, retocar zonas...)
 stabilitymatrix-bin       # Instala ComfyUI (CUDA en NVIDIA, ROCm en AMD) y descarga modelos de CivitAI y Hugging Face
 
-## Desarrollo de juegos (los sprites, con aseprite, más abajo en las apps de AUR)
+## Desarrollo de juegos (los sprites, con aseprite, más abajo en las apps de AUR). Para exportar a Android, install.sh
+# baja también las plantillas de Godot y el SDK de Android, preguntando antes (apps/godot/android.sh)
 godot                     # Motor de videojuegos
+jdk17-openjdk             # Java 17: lo usa Godot para firmar los juegos de Android
 nodejs                    # Para ejecutar scripts de JavaScript (sin npm: si hace falta, pacman -S npm)
 
 # Apps de AUR

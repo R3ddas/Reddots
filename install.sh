@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Instalación completa de Reddots: lo mismo que update.sh (que se ejecuta primero) y, además,
 # lo que es solo de la primera vez y no se repite al actualizar: preguntar por las apps de
-# packages_opt.txt, instalar las extensiones de VS Code (sin preguntar), activar CUPS si está
-# (impresoras), quitar las que sobran (Firefox, Kitty...), el inicio de sesión automático, el
-# reloj para el dual boot, el arranque sin texto y, si Secure Boot ya está activo, el hook que mantiene GRUB firmado.
+# packages_opt.txt, instalar las extensiones de VS Code (sin preguntar), preparar Godot para exportar
+# a Android (preguntando), activar CUPS si está (impresoras), quitar las que sobran (Firefox,
+# Kitty...), el inicio de sesión automático, el reloj para el dual boot, el arranque sin texto y, si
+# Secure Boot ya está activo, el hook que mantiene GRUB firmado.
 # Se puede volver a lanzar (también desde la barra, con "Instalar"): pregunta otra vez por
 # los opcionales que no estén instalados y vuelve a quitar los que sobran.
 set -euo pipefail
@@ -142,6 +143,15 @@ for r in json.load(sys.stdin):
             fi
         fi
     fi
+fi
+
+echo "Exportar a Android con Godot"
+
+# Si Godot y Java están (grupo Desarrollo de packages_opt.txt), lo que hace falta para generar el APK
+# y no viene en paquetes: las plantillas de Godot y el SDK de Android (pregunta antes de bajarlos).
+# Si falla (sin red...), se avisa y se sigue: no merece la pena cortar la instalación
+if pacman -Qq godot jdk17-openjdk &>/dev/null; then
+    apps/godot/android.sh || echo "Aviso: Godot no ha quedado listo para Android. Para repetirlo: $DOTS/apps/godot/android.sh"
 fi
 
 echo "Impresoras"
