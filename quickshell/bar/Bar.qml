@@ -23,8 +23,11 @@ PanelWindow {
         anchors.fill: parent
         anchors.topMargin: 6
         anchors.bottomMargin: 6
-        anchors.leftMargin: 6 + Geometry.borderThickness / 2   // Le sumo la mitad del borde que añade "Border"
-        anchors.rightMargin: 6 - Geometry.borderThickness / 2  // Le resto la mitad del borde que añade "Border"
+        // La mitad del borde, en píxeles enteros: con un grosor impar, los iconos quedarían en medio píxel y, al
+        // redondear su posición, los desplegables y etiquetas unidos a la barra saldrían 1 px separados del marco
+        readonly property int halfBorder: Math.floor(Geometry.borderThickness / 2)
+        anchors.leftMargin: 6 + halfBorder                     // Le sumo la mitad del borde que añade "Border"
+        anchors.rightMargin: 6 - halfBorder                    // Le resto la mitad del borde que añade "Border"
 
         Reddots{                                            // Logo arriba del todo, siempre visible: chuleta de atajos y actualizar Reddots
             Layout.alignment: Qt.AlignHCenter
